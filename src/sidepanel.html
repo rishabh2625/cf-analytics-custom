@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CF Scratchpad</title>
+    <link rel="stylesheet" href="css/sidepanel.css">
+</head>
+<body class="cfa-theme-dark">
+    <div class="sp-shell">
+        <header class="sp-header">
+            <div class="sp-brand-row">
+                <div class="sp-brand">
+                    <img src="asset/icon16.png" alt="" class="sp-logo">
+                    <span class="sp-brand-title">CF Scratchpad</span>
+                    <span id="sp_save_status" class="sp-save-status">Ready</span>
+                </div>
+                <div class="sp-header-actions">
+                    <button type="button" id="sp_new_problem_btn" class="sp-icon-btn" title="Clear Notes &amp; Sketch and sync active tab">New</button>
+                    <button type="button" id="sp_profile_btn" class="sp-icon-btn" title="Open Codeforces Profile">Profile</button>
+                    <button type="button" id="sp_theme_btn" class="sp-icon-btn" title="Toggle Dark/Light Theme">Light</button>
+                </div>
+            </div>
+            <div class="sp-folder-row">
+                <input
+                    id="sp_problem_name_input"
+                    class="sp-input"
+                    type="text"
+                    spellcheck="false"
+                    placeholder="Auto-detected problem folder name..."
+                >
+                <button type="button" id="sp_auto_name_btn" class="sp-icon-btn" title="Re-detect name from active tab">Auto</button>
+                <button type="button" id="sp_save_folder_btn" class="sp-primary-btn" title="Download <folder>.zip with notes.md and cropped sketch.png (Ctrl+S)">Download .zip</button>
+            </div>
+        </header>
+
+        <nav class="sp-tabs" role="tablist">
+            <button type="button" class="sp-tab sp-tab-active" data-tab="notes">Notes</button>
+            <button type="button" class="sp-tab" data-tab="sketch">Sketch</button>
+        </nav>
+
+        <!-- Notes Panel -->
+        <section id="sp_panel_notes" class="sp-panel sp-panel-active">
+            <div class="sp-notes-toolbar">
+                <span class="sp-hint">Auto-saved locally</span>
+                <button type="button" id="sp_clear_notes_btn" class="sp-icon-btn sp-danger-btn">Clear Notes</button>
+            </div>
+            <textarea
+                id="sp_note_textarea"
+                class="sp-textarea"
+                spellcheck="false"
+                placeholder="Write observations, dry runs, ideas, or complexity notes here..."
+            ></textarea>
+        </section>
+
+        <!-- Sketchpad Panel -->
+        <section id="sp_panel_sketch" class="sp-panel">
+            <div class="sp-sketch-toolbar">
+                <div class="sp-pen-groups">
+                    <div class="sp-pen-group">
+                        <span class="sp-pen-label">Solid</span>
+                        <button type="button" class="sp-color-dot sp-color-active" data-style="solid" data-color="auto" title="Solid — Default"></button>
+                        <button type="button" class="sp-color-dot" data-style="solid" data-color="#58a6ff" style="background:#58a6ff;" title="Solid — Blue"></button>
+                    </div>
+                    <div class="sp-pen-group">
+                        <span class="sp-pen-label">Dotted</span>
+                        <button type="button" class="sp-color-dot sp-color-dotted" data-style="dotted" data-color="#f0883e" style="color:#f0883e;" title="Dotted — Orange"></button>
+                        <button type="button" class="sp-color-dot sp-color-dotted" data-style="dotted" data-color="#3fb950" style="color:#3fb950;" title="Dotted — Green"></button>
+                    </div>
+                </div>
+                <div class="sp-sketch-actions">
+                    <button type="button" id="sp_eraser_btn" class="sp-icon-btn">Eraser</button>
+                    <button type="button" id="sp_undo_btn" class="sp-icon-btn" title="Undo (Ctrl+Z)">Undo</button>
+                    <button type="button" id="sp_clear_sketch_btn" class="sp-icon-btn sp-danger-btn">Clear</button>
+                </div>
+            </div>
+            <div id="sp_shift_hint" class="sp-shift-hint">
+                Hold <strong>Shift</strong> + move 1 finger to write • 2-finger scroll to pan • Ctrl+Z undo
+            </div>
+            <div class="sp-canvas-wrap" id="sp_canvas_wrap">
+                <canvas id="sp_sketch_canvas" width="1400" height="1800"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/scratchpad_utils.js"></script>
+    <script src="js/sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!-- Daily Problems Solved & 365-Day Heatmap -->
+<div class="roundbox cfa-daily-box" style="padding:2em 1em 1.2em 1em;margin-top:1em;">
+    <div class="roundbox-lt">&nbsp;</div>
+    <div class="roundbox-rt">&nbsp;</div>
+    <div class="roundbox-lb">&nbsp;</div>
+    <div class="roundbox-rb">&nbsp;</div>
+    <div class="cfa-daily-header">
+        <h4>Daily Problems Solved</h4>
+        <div class="cfa-range-controls" role="group" aria-label="Daily chart range">
+            <button type="button" class="cfa-range-btn" data-days="7">7D</button>
+            <button type="button" class="cfa-range-btn cfa-active" data-days="30">30D</button>
+            <button type="button" class="cfa-range-btn" data-days="90">90D</button>
+        </div>
+    </div>
+
+    <!-- Custom Daily Goal -->
+    <div class="cfa-goal-panel">
+        <div class="cfa-goal-top">
+            <div class="cfa-goal-title">
+                <strong>Daily Goal:</strong>
+                <span id="cfa_goal_progress_text">Loading...</span>
+            </div>
+            <div class="cfa-goal-controls">
+                <label class="cfa-goal-label" for="cfa_goal_count_input">Target</label>
+                <input id="cfa_goal_count_input" class="cfa-goal-input" type="number" min="1" max="50" value="2" />
+                <label class="cfa-goal-label" for="cfa_goal_rating_select">Min Rating</label>
+                <select id="cfa_goal_rating_select" class="cfa-goal-select">
+                    <option value="0">Any</option>
+                    <option value="800">800+</option>
+                    <option value="1000">1000+</option>
+                    <option value="1200">1200+</option>
+                    <option value="1400">1400+</option>
+                    <option value="1600">1600+</option>
+                    <option value="1900">1900+</option>
+                    <option value="auto">&ge; Rating</option>
+                </select>
+                <button type="button" id="cfa_goal_save_btn" class="cfa-goal-save-btn">Save</button>
+            </div>
+        </div>
+        <div class="cfa-goal-bar-track">
+            <div id="cfa_goal_bar_fill" class="cfa-goal-bar-fill" style="width: 0%;"></div>
+        </div>
+    </div>
+
+    <div class="cfa-summary-grid">
+        <div class="cfa-stat-card">
+            <div class="cfa-stat-label">Today</div>
+            <div class="cfa-stat-value" id="cfa_today_count">-</div>
+        </div>
+        <div class="cfa-stat-card">
+            <div class="cfa-stat-label">Current Streak</div>
+            <div class="cfa-stat-value" id="cfa_current_streak">-</div>
+        </div>
+        <div class="cfa-stat-card">
+            <div class="cfa-stat-label">Best Streak</div>
+            <div class="cfa-stat-value" id="cfa_best_streak">-</div>
+        </div>
+        <div class="cfa-stat-card">
+            <div class="cfa-stat-label" id="cfa_range_total_label">Last 30 Days</div>
+            <div class="cfa-stat-value" id="cfa_range_total">-</div>
+        </div>
+        <div class="cfa-stat-card">
+            <div class="cfa-stat-label" id="cfa_contest_split_label">Contest / Practice</div>
+            <div class="cfa-stat-value" id="cfa_contest_split">-</div>
+        </div>
+        <div class="cfa-stat-card">
+            <div class="cfa-stat-label" id="cfa_daily_avg_label">Daily Avg (30D)</div>
+            <div class="cfa-stat-value" id="cfa_daily_avg">-</div>
+        </div>
+    </div>
+
+    <p id="cfa_daily_status" class="cfa-daily-status">Loading daily stats...</p>
+    <div>
+        <canvas id="dailySolvedChart"></canvas>
+    </div>
+</div>
+
+<!-- Tag Radar & Weak Areas -->
+<div class="roundbox cfa-radar-box" style="padding:2em 1em 1.2em 1em;margin-top:1em;">
+    <div class="roundbox-lt">&nbsp;</div>
+    <div class="roundbox-rt">&nbsp;</div>
+    <div class="roundbox-lb">&nbsp;</div>
+    <div class="roundbox-rb">&nbsp;</div>
+    <div class="cfa-daily-header">
+        <h4>Tag Radar &amp; Target Band</h4>
+        <span id="cfa_target_band_badge" class="cfa-band-badge">Loading...</span>
+    </div>
+    <p id="cfa_radar_subtitle" class="cfa-daily-status">Analyzing tag coverage near your rating...</p>
+    <div class="cfa-radar-layout">
+        <div class="cfa-radar-chart-wrap">
+            <canvas id="tagRadarChart"></canvas>
+        </div>
+        <div class="cfa-radar-insights">
+            <div class="cfa-insight-block">
+                <div class="cfa-insight-title">Under-Practiced Tags (Click to Practice)</div>
+                <div id="cfa_weak_tags_list" class="cfa-tag-pills"></div>
+            </div>
+            <div class="cfa-insight-block">
+                <div class="cfa-insight-title">Strongest Tags in Target Band</div>
+                <div id="cfa_strong_tags_list" class="cfa-tag-pills"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pending Upsolves -->
+<div class="roundbox cfa-upsolve-box" style="padding:2em 1em 1.2em 1em;margin-top:1em;">
+    <div class="roundbox-lt">&nbsp;</div>
+    <div class="roundbox-rt">&nbsp;</div>
+    <div class="roundbox-lb">&nbsp;</div>
+    <div class="roundbox-rb">&nbsp;</div>
+    <div class="cfa-daily-header">
+        <h4>Pending Upsolves (Contest &amp; Virtual Attempts)</h4>
+        <span id="cfa_upsolve_count" class="cfa-band-badge">Loading...</span>
+    </div>
+    <p id="cfa_upsolve_subtitle" class="cfa-daily-status">Problems attempted in live or virtual contests that are still unsolved.</p>
+    <div id="cfa_upsolve_list" class="cfa-upsolve-list"></div>
+    <button type="button" id="cfa_upsolve_toggle" class="cfa-toggle-btn" style="display:none;">Show all</button>
+</div>
+
+<!-- Problem Rating -->
+<div class="roundbox " style="padding:2em 1em 0 1em;margin-top:1em;" height="10">
+    <div class="roundbox-lt">&nbsp;</div>
+    <div class="roundbox-rt">&nbsp;</div>
+    <div class="roundbox-lb">&nbsp;</div>
+    <div class="roundbox-rb">&nbsp;</div>
+    <h4>
+        Problem Ratings
+    </h4>
+    <div>
+        <canvas id="problemRatingChart"></canvas>
+    </div>
+</div>
+<!-- Tags Solved-->
+<div class="roundbox " style="padding:2em 1em 0 1em;margin-top:1em;" height="10">
+    <div class="roundbox-lt">&nbsp;</div>
+    <div class="roundbox-rt">&nbsp;</div>
+    <div class="roundbox-lb">&nbsp;</div>
+    <div class="roundbox-rb">&nbsp;</div>
+    <h4>
+        Tags Solved
+    </h4>
+    <div style="display: flex;">
+        <div style="width: 70%;">
+            <canvas id="tagChart"></canvas>
+        </div>
+        <div id="legends" style="width: 30%;overflow:auto;height:300px;">
+            <ul id="legend_unordered_list"></ul>
+        </div>
+    </div>
+    <br>
+</div>
+<!-- Unsolved Problems Count and List -->
+<div class="roundbox " style="padding:2em 1em 0 1em;margin-top:1em;" height="10">
+    <div class="roundbox-lt">&nbsp;</div>
+    <div class="roundbox-rt">&nbsp;</div>
+    <div class="roundbox-lb">&nbsp;</div>
+    <div class="roundbox-rb">&nbsp;</div>
+    <h4>
+        Unsolved Problems 
+    </h4>
+    <br>
+    <p id="unsolved_count">Loading...</p>
+    <br>
+    <p id="unsolved_list"></p>
+    <br>
+</div>

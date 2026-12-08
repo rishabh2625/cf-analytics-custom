@@ -1,0 +1,326 @@
+.unsolved_problem:link {
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.cfa-daily-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cfa-daily-header h4 {
+    margin: 0;
+}
+
+.cfa-range-controls {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.cfa-range-btn {
+    padding: 4px 10px;
+    border: 1px solid #b9b9b9;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cfa-range-btn:hover {
+    background: #f2f4f8;
+    border-color: #3b5998;
+}
+
+.cfa-range-btn.cfa-active {
+    background: #3b5998;
+    border-color: #3b5998;
+    color: #ffffff;
+}
+
+/* Daily Goal Panel */
+.cfa-goal-panel {
+    background: #f8f9fb;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+}
+
+.cfa-goal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.cfa-goal-title {
+    font-size: 13px;
+    color: #222222;
+}
+
+.cfa-goal-controls {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cfa-goal-label {
+    font-size: 11px;
+    color: #555555;
+    font-weight: 600;
+}
+
+.cfa-goal-input {
+    width: 48px;
+    padding: 2px 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.cfa-goal-select {
+    padding: 2px 6px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.cfa-goal-save-btn {
+    padding: 3px 10px;
+    border: 1px solid #3b5998;
+    border-radius: 4px;
+    background: #3b5998;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cfa-goal-save-btn:hover {
+    background: #2d4475;
+}
+
+.cfa-goal-bar-track {
+    width: 100%;
+    height: 8px;
+    background: #e2e6ec;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.cfa-goal-bar-fill {
+    height: 100%;
+    background: #3b5998;
+    border-radius: 999px;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.cfa-goal-bar-fill.cfa-goal-met {
+    background: #2e7d32;
+}
+
+/* Summary Grid */
+.cfa-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.cfa-stat-card {
+    background: #f8f9fb;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.cfa-stat-label {
+    font-size: 11px;
+    color: #666666;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.cfa-stat-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: #222222;
+}
+
+.cfa-daily-status {
+    font-size: 12px;
+    color: #666666;
+    margin: 0 0 8px 0;
+}
+
+.cfa-daily-status.cfa-error {
+    color: #c62828;
+}
+
+/* Tag Radar & Insights */
+.cfa-band-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef2f9;
+    color: #2d4475;
+    border: 1px solid #d0dcf0;
+}
+
+.cfa-radar-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+}
+
+.cfa-radar-chart-wrap {
+    flex: 1 1 340px;
+    min-width: 280px;
+    max-width: 480px;
+}
+
+.cfa-radar-insights {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cfa-insight-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #444444;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.cfa-tag-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cfa-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 12px;
+    text-decoration: none;
+    border: 1px solid #d8dce3;
+    background: #f8f9fb;
+    color: #222222;
+}
+
+.cfa-tag-pill-weak {
+    background: #fff5f5;
+    border-color: #f3c6c6;
+    color: #9e2a2b;
+}
+
+.cfa-tag-pill-weak:hover {
+    background: #ffe8e8;
+    border-color: #d97777;
+}
+
+.cfa-tag-pill-strong {
+    background: #f1f8f4;
+    border-color: #c2e0cc;
+    color: #1f6236;
+}
+
+/* Pending Upsolves */
+.cfa-upsolve-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cfa-upsolve-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid #e4e7ec;
+    border-radius: 5px;
+    background: #fafbfc;
+    font-size: 12px;
+}
+
+.cfa-upsolve-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cfa-upsolve-link {
+    font-weight: 700;
+    text-decoration: none;
+    color: #1e4b8f;
+}
+
+.cfa-upsolve-link:hover {
+    text-decoration: underline;
+}
+
+.cfa-upsolve-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #666666;
+}
+
+.cfa-mini-badge {
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #eef1f5;
+    color: #333333;
+}
+
+.cfa-mini-contest {
+    background: #fff3e0;
+    color: #a85400;
+}
+
+.cfa-mini-virtual {
+    background: #ede7f6;
+    color: #512da8;
+}
+
+.cfa-toggle-btn {
+    margin-top: 10px;
+    padding: 4px 12px;
+    border: 1px solid #b9b9b9;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cfa-toggle-btn:hover {
+    background: #f2f4f8;
+}
